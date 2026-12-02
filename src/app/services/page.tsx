@@ -1,0 +1,4 @@
+"use client";
+import { useLanguage } from '@/components/language-provider';
+const items=[['01','Interior Design','Residential, commercial, hospitality, and workspaces.'],['02','Architecture','Building concepts, spatial planning, and architectural development.'],['03','Furniture','Custom kitchen sets, wardrobes, beds, and made-to-measure furniture.'],['04','Contractor & Renovation','Project execution, renovation, and interior fit-out.']];
+export default function Services(){const {t}=useLanguage();return <div className="page-wrap"><p className="eyebrow">{t('CAPABILITIES')}</p><h1>{t('What we')} <em>{t('bring')}</em><br/>{t('to the table.')}</h1><p className="page-lead">{t('A connected set of services to take your project from concept to completion.')}</p><div className="list-rows">{items.map(([n,title,desc])=><article key={n}><span>{n}</span><div><h2>{t(title)}</h2><p>{t(desc)}</p></div><span>↗</span></article>)}</div></div>}

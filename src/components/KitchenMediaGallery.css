@@ -1,0 +1,355 @@
+
+/* ========================================
+   KITCHEN MEDIA GALLERY
+======================================== */
+
+.kitchen-gallery {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  width: 100%;
+}
+
+/* ========================================
+   MAIN PHOTO
+======================================== */
+
+.kitchen-main-photo {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 0;
+  overflow: hidden;
+  border: none;
+  background: transparent;
+  cursor: zoom-in;
+}
+
+.kitchen-main-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 75vh;
+  object-fit: contain;
+  transition: transform 0.4s ease;
+}
+
+.kitchen-main-photo:hover img {
+  transform: scale(1.015);
+}
+
+/* PHOTO FULLSCREEN ICON */
+
+.photo-fullscreen-icon {
+  position: absolute;
+  right: 18px;
+  bottom: 18px;
+
+  display: grid;
+  place-items: center;
+
+  width: 42px;
+  height: 42px;
+
+  color: #ffffff;
+  background: rgba(0, 0, 0, 0.55);
+
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  border-radius: 4px;
+
+  font-size: 25px;
+  line-height: 1;
+}
+
+/* ========================================
+   VIDEO SECTION
+======================================== */
+
+.kitchen-video-section {
+  width: 100%;
+}
+
+/* VIDEO WRAPPER */
+
+.kitchen-video-wrap {
+  position: relative;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 100%;
+  min-height: 240px;
+
+  overflow: hidden;
+  background: #080a0f;
+}
+
+/* VIDEO SIZE */
+
+.kitchen-video {
+  display: block;
+
+  width: auto;
+  height: auto;
+
+  max-width: 100%;
+  max-height: 75vh;
+
+  object-fit: contain;
+}
+
+/* ========================================
+   VIDEO FULLSCREEN
+======================================== */
+
+.video-fullscreen-button {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  z-index: 2;
+
+  display: grid;
+  place-items: center;
+
+  width: 44px;
+  height: 44px;
+
+  color: #ffffff;
+  background: rgba(0, 0, 0, 0.5);
+
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  border-radius: 4px;
+
+  font-size: 27px;
+  cursor: pointer;
+}
+
+.video-fullscreen-button:hover {
+  background: rgba(0, 0, 0, 0.8);
+}
+
+/* FULLSCREEN STATE */
+
+.kitchen-video-wrap:fullscreen {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+
+  background: #000000;
+}
+
+.kitchen-video-wrap:fullscreen .kitchen-video {
+  width: 100%;
+  height: 100%;
+
+  max-width: 100%;
+  max-height: 100%;
+
+  object-fit: contain;
+}
+
+/* ========================================
+   VIDEO NAVIGATION
+======================================== */
+
+.video-navigation {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+
+  width: 100%;
+  padding: 18px 4px 0;
+}
+
+/* PREVIOUS & NEXT BUTTON */
+
+.video-nav-button {
+  display: grid;
+  place-items: center;
+
+  width: 46px;
+  height: 46px;
+  flex-shrink: 0;
+
+  color: var(--text);
+  background: transparent;
+
+  border: 1px solid var(--line);
+
+  font-size: 25px;
+  cursor: pointer;
+
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.video-nav-button:hover {
+  background: var(--surface);
+  border-color: var(--accent);
+}
+
+/* VIDEO COUNTER */
+
+.video-counter {
+  color: var(--muted);
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+/* VIDEO DOTS */
+
+.video-dots {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+
+  flex: 1;
+  gap: 8px;
+}
+
+.video-dot {
+  width: 10px;
+  height: 10px;
+  padding: 0;
+
+  border: none;
+  border-radius: 50%;
+
+  background: var(--line);
+  cursor: pointer;
+
+  transition: background 0.2s ease;
+}
+
+.video-dot.active {
+  background: var(--accent);
+}
+
+/* ========================================
+   IMAGE LIGHTBOX
+======================================== */
+
+.image-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 40px;
+
+  background: rgba(0, 0, 0, 0.96);
+
+  cursor: zoom-out;
+}
+
+.image-lightbox img {
+  display: block;
+
+  width: auto;
+  height: auto;
+
+  max-width: 100%;
+  max-height: 90vh;
+
+  object-fit: contain;
+  cursor: default;
+}
+
+/* CLOSE BUTTON */
+
+.lightbox-close {
+  position: absolute;
+  top: 20px;
+  right: 28px;
+
+  color: #ffffff;
+  background: transparent;
+  border: none;
+
+  font-size: 42px;
+  line-height: 1;
+
+  cursor: pointer;
+}
+
+/* ========================================
+   RESPONSIVE
+======================================== */
+
+@media (max-width: 850px) {
+  .kitchen-gallery {
+    gap: 16px;
+  }
+
+  .kitchen-video-wrap {
+    min-height: 200px;
+  }
+}
+
+@media (max-width: 600px) {
+  .kitchen-gallery {
+    gap: 14px;
+  }
+
+  .kitchen-main-photo img {
+    max-height: 60vh;
+  }
+
+  .kitchen-video-wrap {
+    min-height: 180px;
+  }
+
+  .kitchen-video {
+    max-height: 65vh;
+  }
+
+  .video-navigation {
+    gap: 10px;
+    padding-top: 14px;
+  }
+
+  .video-nav-button {
+    width: 38px;
+    height: 38px;
+    font-size: 21px;
+  }
+
+  .video-counter {
+    font-size: 12px;
+  }
+
+  .video-dots {
+    gap: 6px;
+  }
+
+  .video-dot {
+    width: 8px;
+    height: 8px;
+  }
+
+  .image-lightbox {
+    padding: 16px;
+  }
+
+  .lightbox-close {
+    top: 12px;
+    right: 16px;
+  }
+}
+
+/* ========================================
+   ACCESSIBILITY
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .kitchen-main-photo img,
+  .video-nav-button,
+  .video-dot {
+    transition: none;
+  }
+}
